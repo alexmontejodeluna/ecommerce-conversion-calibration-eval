@@ -1,0 +1,464 @@
+{
+  "dataset": {
+    "name": "UCI Online Shoppers Purchasing Intention",
+    "doi": "10.24432/C5F88Q",
+    "licence": "CC BY 4.0",
+    "provenance": "100% real e-commerce user sessions (zero synthetic rows)",
+    "total_rows": 12330,
+    "overall_conv_rate": 0.1547,
+    "pre_peak_rows": 7605,
+    "pre_peak_conv_rate": 0.1226,
+    "peak_rows": 4725,
+    "peak_conv_rate": 0.2066,
+    "peak_cal_rows": 500,
+    "peak_eval_rows": 4225,
+    "unit_economics": {
+      "buyer_value_eur": 25.0,
+      "assist_cost_eur": 5.0,
+      "p_star": 0.2
+    }
+  },
+  "page_values_dominance": {
+    "pv_gt_0_count": 2730,
+    "pv_gt_0_conv_rate": 0.5634,
+    "pv_eq_0_count": 9600,
+    "pv_eq_0_conv_rate": 0.0385,
+    "conversion_multiplier": 14.62,
+    "single_feature_roc_auc": 0.8633
+  },
+  "visitor_type_cross_shift": {
+    "New_Visitor": {
+      "pre_peak_count": 940,
+      "pre_peak_conv_rate": 0.233,
+      "peak_count": 754,
+      "peak_conv_rate": 0.2692,
+      "abs_rate_change_pp": 3.62
+    },
+    "Returning_Visitor": {
+      "pre_peak_count": 6664,
+      "pre_peak_conv_rate": 0.107,
+      "peak_count": 3887,
+      "peak_conv_rate": 0.1948,
+      "abs_rate_change_pp": 8.78
+    },
+    "Other": {
+      "pre_peak_count": 1,
+      "pre_peak_conv_rate": 0.0,
+      "peak_count": 84,
+      "peak_conv_rate": 0.1905,
+      "abs_rate_change_pp": 19.05
+    }
+  },
+  "random_vs_seasonal": {
+    "with_page_values": {
+      "random_split_test": {
+        "n": 4730,
+        "roc_auc": 0.8941,
+        "pr_auc": 0.6818,
+        "brier": 0.0774,
+        "ece": 0.0144
+      },
+      "seasonal_peak_all": {
+        "n": 4725,
+        "roc_auc": 0.8005,
+        "pr_auc": 0.6465,
+        "brier": 0.117,
+        "ece": 0.0791,
+        "mean_pred_prob": 0.1324,
+        "actual_conv_rate": 0.2066
+      }
+    },
+    "early_session_no_page_values": {
+      "random_split_test": {
+        "n": 4730,
+        "roc_auc": 0.7369,
+        "pr_auc": 0.3064,
+        "brier": 0.1192,
+        "ece": 0.0035
+      },
+      "seasonal_peak_all": {
+        "n": 4725,
+        "roc_auc": 0.708,
+        "pr_auc": 0.3496,
+        "brier": 0.1542,
+        "ece": 0.0583,
+        "mean_pred_prob": 0.1485,
+        "actual_conv_rate": 0.2066
+      }
+    }
+  },
+  "peak_adaptation": {
+    "with_page_values": {
+      "intercept_shift_b": 1.0435,
+      "platt_params": {
+        "intercept": 0.2221,
+        "slope": 0.6081
+      },
+      "methods": [
+        {
+          "id": "frozen_pre_peak",
+          "label": "Frozen pre-peak (uncalibrated)",
+          "roc_auc": 0.8014,
+          "pr_auc": 0.649,
+          "brier": 0.1185,
+          "ece": 0.0811,
+          "mean_pred_prob": 0.1337,
+          "actual_conv_rate": 0.2092,
+          "assists_triggered": 876,
+          "assist_precision": 0.6301,
+          "net_value_eur": 9420.0,
+          "subgroups": {
+            "New_Visitor": {
+              "n": 677,
+              "actual_rate": 0.2777,
+              "mean_pred": 0.1954,
+              "calibration_gap": -0.0823,
+              "ece": 0.0881
+            },
+            "Returning_Visitor": {
+              "n": 3475,
+              "actual_rate": 0.1957,
+              "mean_pred": 0.1202,
+              "calibration_gap": -0.0755,
+              "ece": 0.0842
+            }
+          }
+        },
+        {
+          "id": "intercept_recal_500",
+          "label": "1-param intercept shift (b=+1.043)",
+          "roc_auc": 0.8014,
+          "pr_auc": 0.649,
+          "brier": 0.1168,
+          "ece": 0.0693,
+          "mean_pred_prob": 0.1981,
+          "actual_conv_rate": 0.2092,
+          "assists_triggered": 1009,
+          "assist_precision": 0.6155,
+          "net_value_eur": 10480.0,
+          "subgroups": {
+            "New_Visitor": {
+              "n": 677,
+              "actual_rate": 0.2777,
+              "mean_pred": 0.2604,
+              "calibration_gap": -0.0172,
+              "ece": 0.0467
+            },
+            "Returning_Visitor": {
+              "n": 3475,
+              "actual_rate": 0.1957,
+              "mean_pred": 0.1849,
+              "calibration_gap": -0.0108,
+              "ece": 0.0787
+            }
+          }
+        },
+        {
+          "id": "platt_recal_500",
+          "label": "2-param Platt recalibration (500 rows)",
+          "roc_auc": 0.8014,
+          "pr_auc": 0.649,
+          "brier": 0.1118,
+          "ece": 0.0455,
+          "mean_pred_prob": 0.1949,
+          "actual_conv_rate": 0.2092,
+          "assists_triggered": 1029,
+          "assist_precision": 0.6084,
+          "net_value_eur": 10505.0,
+          "subgroups": {
+            "New_Visitor": {
+              "n": 677,
+              "actual_rate": 0.2777,
+              "mean_pred": 0.2659,
+              "calibration_gap": -0.0118,
+              "ece": 0.0687
+            },
+            "Returning_Visitor": {
+              "n": 3475,
+              "actual_rate": 0.1957,
+              "mean_pred": 0.1798,
+              "calibration_gap": -0.0159,
+              "ece": 0.0425
+            }
+          }
+        },
+        {
+          "id": "full_retrain_500",
+          "label": "Full retrain on 500 peak rows",
+          "roc_auc": 0.8384,
+          "pr_auc": 0.6176,
+          "brier": 0.1106,
+          "ece": 0.0222,
+          "mean_pred_prob": 0.193,
+          "actual_conv_rate": 0.2092,
+          "assists_triggered": 1006,
+          "assist_precision": 0.6213,
+          "net_value_eur": 10595.0,
+          "subgroups": {
+            "New_Visitor": {
+              "n": 677,
+              "actual_rate": 0.2777,
+              "mean_pred": 0.1686,
+              "calibration_gap": -0.1091,
+              "ece": 0.1091
+            },
+            "Returning_Visitor": {
+              "n": 3475,
+              "actual_rate": 0.1957,
+              "mean_pred": 0.1981,
+              "calibration_gap": 0.0024,
+              "ece": 0.0229
+            }
+          }
+        }
+      ]
+    },
+    "early_session_no_page_values": {
+      "intercept_shift_b": 0.333,
+      "platt_params": {
+        "intercept": 0.3278,
+        "slope": 0.9967
+      },
+      "methods": [
+        {
+          "id": "frozen_pre_peak",
+          "label": "Frozen pre-peak (uncalibrated)",
+          "roc_auc": 0.7074,
+          "pr_auc": 0.3531,
+          "brier": 0.1559,
+          "ece": 0.0602,
+          "mean_pred_prob": 0.1493,
+          "actual_conv_rate": 0.2092,
+          "assists_triggered": 1226,
+          "assist_precision": 0.3589,
+          "net_value_eur": 4870.0,
+          "subgroups": {
+            "New_Visitor": {
+              "n": 677,
+              "actual_rate": 0.2777,
+              "mean_pred": 0.2241,
+              "calibration_gap": -0.0536,
+              "ece": 0.0551
+            },
+            "Returning_Visitor": {
+              "n": 3475,
+              "actual_rate": 0.1957,
+              "mean_pred": 0.1352,
+              "calibration_gap": -0.0605,
+              "ece": 0.0606
+            }
+          }
+        },
+        {
+          "id": "intercept_recal_500",
+          "label": "1-param intercept shift (b=+0.333)",
+          "roc_auc": 0.7074,
+          "pr_auc": 0.3531,
+          "brier": 0.1517,
+          "ece": 0.0162,
+          "mean_pred_prob": 0.1931,
+          "actual_conv_rate": 0.2092,
+          "assists_triggered": 2113,
+          "assist_precision": 0.3124,
+          "net_value_eur": 5935.0,
+          "subgroups": {
+            "New_Visitor": {
+              "n": 677,
+              "actual_rate": 0.2777,
+              "mean_pred": 0.2835,
+              "calibration_gap": 0.0058,
+              "ece": 0.0318
+            },
+            "Returning_Visitor": {
+              "n": 3475,
+              "actual_rate": 0.1957,
+              "mean_pred": 0.1761,
+              "calibration_gap": -0.0196,
+              "ece": 0.023
+            }
+          }
+        },
+        {
+          "id": "platt_recal_500",
+          "label": "2-param Platt recalibration (500 rows)",
+          "roc_auc": 0.7074,
+          "pr_auc": 0.3531,
+          "brier": 0.1517,
+          "ece": 0.0162,
+          "mean_pred_prob": 0.193,
+          "actual_conv_rate": 0.2092,
+          "assists_triggered": 2113,
+          "assist_precision": 0.3124,
+          "net_value_eur": 5935.0,
+          "subgroups": {
+            "New_Visitor": {
+              "n": 677,
+              "actual_rate": 0.2777,
+              "mean_pred": 0.2832,
+              "calibration_gap": 0.0055,
+              "ece": 0.0299
+            },
+            "Returning_Visitor": {
+              "n": 3475,
+              "actual_rate": 0.1957,
+              "mean_pred": 0.1761,
+              "calibration_gap": -0.0195,
+              "ece": 0.0231
+            }
+          }
+        },
+        {
+          "id": "full_retrain_500",
+          "label": "Full retrain on 500 peak rows",
+          "roc_auc": 0.724,
+          "pr_auc": 0.3895,
+          "brier": 0.1493,
+          "ece": 0.024,
+          "mean_pred_prob": 0.1856,
+          "actual_conv_rate": 0.2092,
+          "assists_triggered": 1821,
+          "assist_precision": 0.3322,
+          "net_value_eur": 6020.0,
+          "subgroups": {
+            "New_Visitor": {
+              "n": 677,
+              "actual_rate": 0.2777,
+              "mean_pred": 0.1887,
+              "calibration_gap": -0.089,
+              "ece": 0.089
+            },
+            "Returning_Visitor": {
+              "n": 3475,
+              "actual_rate": 0.1957,
+              "mean_pred": 0.187,
+              "calibration_gap": -0.0087,
+              "ece": 0.0116
+            }
+          }
+        }
+      ]
+    }
+  },
+  "paired_bootstrap": {
+    "with_page_values": {
+      "platt_vs_frozen": {
+        "net_value_delta_eur": 1085.0,
+        "net_value_ci95_eur": [
+          750.0,
+          1435.0
+        ],
+        "p_value_a_beats_b_value": 0.0,
+        "brier_delta": -0.00671,
+        "brier_ci95": [
+          -0.00846,
+          -0.00492
+        ],
+        "n_resamples": 1000
+      },
+      "retrain_500_vs_platt": {
+        "net_value_delta_eur": 90.0,
+        "net_value_ci95_eur": [
+          -80.12,
+          255.12
+        ],
+        "p_value_a_beats_b_value": 0.172,
+        "brier_delta": -0.00115,
+        "brier_ci95": [
+          -0.00362,
+          0.00132
+        ],
+        "n_resamples": 1000
+      }
+    },
+    "early_session_no_page_values": {
+      "platt_vs_frozen": {
+        "net_value_delta_eur": 1065.0,
+        "net_value_ci95_eur": [
+          460.0,
+          1705.0
+        ],
+        "p_value_a_beats_b_value": 0.0,
+        "brier_delta": -0.0042,
+        "brier_ci95": [
+          -0.00541,
+          -0.00294
+        ],
+        "n_resamples": 1000
+      },
+      "retrain_500_vs_platt": {
+        "net_value_delta_eur": 85.0,
+        "net_value_ci95_eur": [
+          -490.12,
+          675.12
+        ],
+        "p_value_a_beats_b_value": 0.405,
+        "brier_delta": -0.00236,
+        "brier_ci95": [
+          -0.00457,
+          -0.00012
+        ],
+        "n_resamples": 1000
+      }
+    }
+  },
+  "threshold_sensitivity": {
+    "with_page_values": [
+      {
+        "threshold_label": "p_star_015",
+        "assist_cost_eur": 3.75,
+        "p_star": 0.15,
+        "frozen_pre_peak": 11040.0,
+        "intercept_recal_500": 11848.75,
+        "platt_recal_500": 11661.25,
+        "full_retrain_500": 12158.75
+      },
+      {
+        "threshold_label": "p_star_020",
+        "assist_cost_eur": 5.0,
+        "p_star": 0.2,
+        "frozen_pre_peak": 9420.0,
+        "intercept_recal_500": 10480.0,
+        "platt_recal_500": 10505.0,
+        "full_retrain_500": 10595.0
+      },
+      {
+        "threshold_label": "p_star_025",
+        "assist_cost_eur": 6.25,
+        "p_star": 0.25,
+        "frozen_pre_peak": 7843.75,
+        "intercept_recal_500": 9075.0,
+        "platt_recal_500": 9075.0,
+        "full_retrain_500": 9293.75
+      }
+    ],
+    "early_session_no_page_values": [
+      {
+        "threshold_label": "p_star_015",
+        "assist_cost_eur": 3.75,
+        "p_star": 0.15,
+        "frozen_pre_peak": 8570.0,
+        "intercept_recal_500": 9151.25,
+        "platt_recal_500": 9147.5,
+        "full_retrain_500": 9167.5
+      },
+      {
+        "threshold_label": "p_star_020",
+        "assist_cost_eur": 5.0,
+        "p_star": 0.2,
+        "frozen_pre_peak": 4870.0,
+        "intercept_recal_500": 5935.0,
+        "platt_recal_500": 5935.0,
+        "full_retrain_500": 6020.0
+      },
+      {
+        "threshold_label": "p_star_025",
+        "assist_cost_eur": 6.25,
+        "p_star": 0.25,
+        "frozen_pre_peak": 1943.75,
+        "intercept_recal_500": 3375.0,
+        "platt_recal_500": 3387.5,
+        "full_retrain_500": 3912.5
+      }
+    ]
+  }
+}
